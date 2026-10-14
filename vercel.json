@@ -1,6 +1,9 @@
 {
+  "redirects": [
+    { "source": "/", "destination": "/cephas-hr/", "permanent": false }
+  ],
   "rewrites": [
     { "source": "/cephas-hr/assets/:path*", "destination": "/assets/:path*" },
-    { "source": "/(.*)", "destination": "/" }
+    { "source": "/(.*)", "destination": "/index.html" }
   ]
 }

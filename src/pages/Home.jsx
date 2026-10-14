@@ -347,8 +347,8 @@ const CardSection = () => {
               </p>
 
               <div className="flex justify-center lg:justify-start">
-                <button className="mt-4 rounded-full bg-[#0596F1] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#078bd3] sm:py-4 md:text-[18px] cursor-pointer">
-                  Explore Payroll & FinTech
+                <button className="mt-4 rounded-full bg-[#0596F1] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#078bd3] sm:py-4  cursor-pointer">
+                  Explore CephasHr
                 </button>
               </div>
             </div>
