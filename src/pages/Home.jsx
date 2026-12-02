@@ -15,6 +15,9 @@ import image3 from "../assets/africa4.jpg";
 import image4 from "../assets/africa5.webp";
 import BookDemoModal from "../components/BookDemoModal";
 
+const LOGIN_URL = "https://people.cephassuite.com/#/login";
+const SIGNUP_URL = "https://people.cephassuite.com/#/sign-up";
+
 const fadeUp = {
   hidden: { opacity: 0, y: 35 },
   visible: { opacity: 1, y: 0 },
@@ -86,8 +89,6 @@ const features = [
       "Boost retention with integrated employee wallets, accessible earned wages, and transparent expense reimbursement tracking.",
   },
 ];
-
-
 
 const containerStagger = {
   hidden: {},
@@ -219,18 +220,24 @@ const HomeHero = ({ onOpenDemo }) => {
         {/* Description */}
         <motion.p
           variants={itemFadeUp}
-          className="mt-5 max-w-[700px] text-sm leading-[1.7] text-[#444] sm:text-xs sm:leading-[2] md:text-[18px]"
+          className="mt-5 max-w-[700px] text-sm leading-[1.7] text-[#444] sm:text-xs sm:leading-[2] md:text-[16px]"
         >
           Manage People. Organize Work. Track Time. Control Costs. Improve
-          Performance. CepahsHR is an intelligent, all-in-one HR and Work
+          Performance. 
+          {/* CepahsHR is an intelligent, all-in-one HR and Work
           Management platform that connects employees, projects, tasks,
           calendars, attendance, time tracking, expenses, payroll and
-          performance in one seamless ecosystem.
+          performance in one seamless ecosystem. */}
         </motion.p>
 
-        {/* CTA */}
+                {/* CTA */}
         <motion.div variants={itemFadeUp}>
-          <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}>
+          {/* Desktop: Book a Demo (unchanged) */}
+          <motion.div
+            className="hidden lg:block"
+            whileHover={{ scale: 1.04 }}
+            whileTap={{ scale: 0.97 }}
+          >
             <Button
               onClick={onOpenDemo}
               className="mt-6 rounded-full bg-[#193FD3] px-8 py-3 text-sm font-medium text-white hover:bg-[#1535b8]"
@@ -238,6 +245,28 @@ const HomeHero = ({ onOpenDemo }) => {
               Book a Demo
             </Button>
           </motion.div>
+          
+
+          {/* Mobile: Get started + Login, centered side by side */}
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3 lg:hidden">
+            <Button
+              onClick={() =>
+                window.open(SIGNUP_URL, "_blank", "noopener,noreferrer")
+              }
+              className="cursor-pointer whitespace-nowrap rounded-full bg-[#193FD3] px-8 py-3 text-sm font-medium text-white transition-colors hover:bg-[#1535b8] active:scale-95"
+            >
+              Get started
+            </Button>
+
+            <Button
+              onClick={() =>
+                window.open(LOGIN_URL, "_blank", "noopener,noreferrer")
+              }
+              className="cursor-pointer whitespace-nowrap rounded-full border border-[#193FD3] px-8 py-3 text-sm font-medium text-[#193FD3] transition-colors hover:bg-[#193FD3]/10 active:scale-95"
+            >
+              Login
+            </Button>
+          </div>
         </motion.div>
 
         {/* Infinite moving marquee — text only, no images */}
@@ -263,6 +292,8 @@ const HomeHero = ({ onOpenDemo }) => {
           </div>
         </motion.div>
       </motion.div>
+      
+
     </motion.section>
   );
 };
@@ -347,9 +378,12 @@ const CardSection = () => {
               </p>
 
               <div className="flex justify-center lg:justify-start">
-                <button className="mt-4 rounded-full bg-[#0596F1] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#078bd3] sm:py-4  cursor-pointer">
-                  Explore CephasHr
-                </button>
+              <button
+  onClick={() => window.open(SIGNUP_URL, "_blank", "noopener,noreferrer")}
+  className="mt-4 rounded-full bg-[#0596F1] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#078bd3] sm:py-4  cursor-pointer"
+>
+  Explore CephasHR
+</button>
               </div>
             </div>
 
@@ -530,14 +564,14 @@ const OverviewSection = () => {
         </div>
 
         {/* Desktop View Details */}
-        <div className="mt-8 hidden text-center lg:block">
+        {/* <div className="mt-8 hidden text-center lg:block">
           <a
             href="#"
             className="text-sm font-medium text-blue-600 underline underline-offset-2"
           >
             View Details
           </a>
-        </div>
+        </div> */}
       </Wrapper>
     </motion.div>
   );
@@ -974,17 +1008,17 @@ const ModernizeSection = ({ onOpenDemo }) => {
           Schedule Your Live Demo
         </button>
       <a
-        
-          href="#"
-          className="text-white text-sm font-medium  hover:text-white/80 transition-colors"
-        >
-          Talk to an HR Solutions Specialist
-        </a>
+  href="https://mail.google.com/mail/?view=cm&fs=1&to=hrcephasict@gmail.com&su=Talk%20to%20an%20HR%20Solutions%20Specialist"
+  target="_blank"
+  rel="noopener noreferrer"
+  className="text-white text-sm font-medium  hover:text-white/80 transition-colors"
+>
+  Talk to an HR Solutions Specialist
+</a>
       </div>
     </motion.div>
   );
 };
-
 
 
 export default Home;

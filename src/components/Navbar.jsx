@@ -13,6 +13,9 @@ const navItems = [
   { label: "About Us", path: "/about" },
 ];
 
+const LOGIN_URL = "https://people.cephassuite.com/#/login";
+const SIGNUP_URL = "https://people.cephassuite.com/#/sign-up";
+
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isDemoOpen, setIsDemoOpen] = useState(false);
@@ -27,14 +30,16 @@ const Navbar = () => {
       isActive ? "text-[#173FD7]" : "text-[#111111]"
     }`;
 
-  const handleOpenDemo = () => {
-    setIsDemoOpen(true);
-    setIsOpen(false); // close mobile menu if it's open
+  // Opens an external website in a new tab
+  const openExternal = (url) => {
+    setIsOpen(false);
+    window.open(url, "_blank", "noopener,noreferrer");
   };
 
-  const handleGetStarted = () => {
+  // Opens the Book a Demo popup and closes the mobile menu
+  const handleOpenDemo = () => {
+    setIsDemoOpen(true);
     setIsOpen(false);
-    // TODO: add navigation, e.g. navigate("/signup") with useNavigate()
   };
 
   return (
@@ -63,21 +68,24 @@ const Navbar = () => {
             ))}
           </div>
 
-          {/* Desktop Buttons */}
+          {/* Desktop Buttons: Login + Get started (unchanged) */}
           <div className="hidden shrink-0 items-center gap-3 lg:flex">
-            <Button onClick={handleOpenDemo} className="whitespace-nowrap">
-              Book a Demo
+            <Button
+              onClick={() => openExternal(LOGIN_URL)}
+              className="whitespace-nowrap transition-colors hover:text-[#173FD7]"
+            >
+              Login
             </Button>
 
             <Button
-              onClick={handleGetStarted}
-              className="cursor-pointer whitespace-nowrap rounded-[8px] bg-[#193FD3] px-5 py-3 text-sm font-medium text-white"
+              onClick={() => openExternal(SIGNUP_URL)}
+              className="cursor-pointer whitespace-nowrap rounded-[8px] bg-[#193FD3] px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-[#193FD3]/85"
             >
-              Get Started
+              Get started
             </Button>
           </div>
 
-          {/* Mobile Menu Button */}
+          {/* Mobile: hamburger only */}
           <button
             onClick={() => setIsOpen(!isOpen)}
             className="lg:hidden"
@@ -87,7 +95,7 @@ const Navbar = () => {
           </button>
         </div>
 
-        {/* Mobile Navigation */}
+        {/* Mobile Navigation: links + Book a Demo */}
         {isOpen && (
           <div className="border-t border-gray-100 bg-white py-5 lg:hidden">
             <div className="flex flex-col gap-5">
@@ -104,21 +112,12 @@ const Navbar = () => {
                 </NavLink>
               ))}
 
-              <div className="flex flex-col gap-3">
-                <Button
-                  onClick={handleOpenDemo}
-                  className="w-full whitespace-nowrap rounded-full py-3 text-sm font-medium cursor-pointer"
-                >
-                  Book a Demo
-                </Button>
-
-                <Button
-                  onClick={handleGetStarted}
-                  className="w-full cursor-pointer whitespace-nowrap rounded-full bg-[#193FD3] py-3 text-sm font-medium text-white"
-                >
-                  Get Started
-                </Button>
-              </div>
+              <Button
+  onClick={handleOpenDemo}
+  className="w-full cursor-pointer whitespace-nowrap rounded-full bg-[#193FD3] py-3 text-sm font-medium text-white transition-colors hover:bg-[#1535b8]"
+       >
+  Book a Demo
+         </Button>
             </div>
           </div>
         )}

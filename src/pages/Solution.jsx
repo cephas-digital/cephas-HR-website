@@ -1,20 +1,27 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { motion } from 'framer-motion'
 import Wrapper from '../components/Wrapper'
 import RoleSelector from "./RoleSelector"
 import Footer from "../components/Footer"
+import BookDemoModal from "../components/BookDemoModal"
 import { Clock, CheckCircle2, Rocket, Landmark, ShieldCheck, BarChart3, TrendingDown, Bot, Quote } from "lucide-react";
 
 
 const Solution = () => {
+  const [isDemoOpen, setIsDemoOpen] = useState(false);
+  const openDemo = () => setIsDemoOpen(true);
+  const closeDemo = () => setIsDemoOpen(false);
+
   return (
-    <div className="pt-[78px]"className="pt-[78px]">
+    <div className="pt-[78px]">
       <SolutionHero />
       <RoleSelector />
       <SolutionOutcome />
       <CustomerSpotlight />
-      <DemoCTA />
-      <Footer/>
+      <DemoCTA onOpenDemo={openDemo} />
+      <Footer />
+
+      <BookDemoModal isOpen={isDemoOpen} onClose={closeDemo} />
     </div>
   )
 }
@@ -273,7 +280,7 @@ const audiences = [
   { emoji: "📋", label: "Project Managers" },
 ];
 
-const DemoCTA = () => {
+const DemoCTA = ({ onOpenDemo }) => {
   return (
     <motion.section initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.15 }} variants={{ hidden: { opacity: 0, y: 30 }, visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } } }} className="bg-white py-10 px-4 sm:px-6">
       <Wrapper>
@@ -301,14 +308,23 @@ const DemoCTA = () => {
             </span>
           ))}
         </div>
+        
 
         <div className="mt-8 flex flex-col sm:flex-row flex-wrap justify-center gap-3">
-          <button className="w-full sm:w-auto bg-white text-blue-700 font-medium text-[14px] rounded-full px-6 py-3 hover:bg-blue-50 transition-colors">
-            Book a Customised Demo
-          </button>
-          <button className="w-full sm:w-auto bg-white/10 text-white font-medium text-[14px] rounded-full px-6 py-3 border border-white/30 hover:bg-white/20 transition-colors">
-            Talk to a Solutions Specialist
-          </button>
+        <button
+  onClick={onOpenDemo}
+  className="w-full sm:w-auto bg-white text-blue-700 font-medium text-[14px] rounded-full px-6 py-3 hover:bg-blue-50 transition-colors"
+>
+  Book a Customised Demo
+</button>
+  <a
+  href="https://mail.google.com/mail/?view=cm&fs=1&to=contact@cephasict.com&su=Talk%20to%20a%20Solutions%20Specialist"
+  target="_blank"
+  rel="noopener noreferrer"
+  className="w-full sm:w-auto text-center bg-white/10 text-white font-medium text-[14px] rounded-full px-6 py-3 border border-white/30 hover:bg-white/20 transition-colors"
+>
+  Talk to a Solutions Specialist
+</a>
         </div>
       </div>
       </Wrapper>

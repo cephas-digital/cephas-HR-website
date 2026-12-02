@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import { useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
 import Wrapper from '../components/Wrapper'
 import { Check, X } from "lucide-react";
@@ -16,6 +17,22 @@ const Pricing = () => {
   const [isDemoOpen, setIsDemoOpen] = useState(false);
   const openDemo = () => setIsDemoOpen(true);
   const closeDemo = () => setIsDemoOpen(false);
+    const { hash } = useLocation();
+
+    useEffect(() => {
+    if (hash) {
+      
+      window.scrollTo({ top: 0, behavior: "instant" });
+      const timer = setTimeout(() => {
+        const el = document.getElementById(hash.slice(1));
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }, 400);
+
+      return () => clearTimeout(timer);
+    }
+  }, [hash]);
 
   return (
     <div className="pt-[78px]">
@@ -289,7 +306,7 @@ const PricingCard = ({ plan }) => (
 
 const PricingCards = () => {
   return (
-    <div className="bg-white py-10 sm:py-16">
+   <div id="plans" className="scroll-mt-[78px] bg-white py-10 sm:py-16">
       <Wrapper>
         <motion.div
           initial="hidden"
@@ -451,9 +468,14 @@ const TrialSection = ({ onOpenDemo }) => {
           </p>
 
           <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <button className="w-full sm:w-auto rounded-full bg-white px-7 py-3 text-sm font-semibold text-[#193FD3] transition-colors hover:bg-gray-100">
-              Start Free — No Credit Card
-            </button>
+       <a
+  href="https://people.cephassuite.com/#/sign-up"
+  target="_blank"
+  rel="noopener noreferrer"
+  className="w-full sm:w-auto rounded-full bg-white px-7 py-3 text-center text-sm font-semibold text-[#193FD3] transition-colors hover:bg-gray-100"
+>
+  Start Free — No Credit Card
+</a>
 
             <button
               onClick={onOpenDemo}
