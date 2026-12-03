@@ -114,26 +114,26 @@ const AboutHero = () => {
             </motion.p>
 
             {/* CTAs */}
-            <motion.div
-              variants={fadeUp}
-              className="mt-6 flex w-full flex-col items-center justify-center gap-4 sm:w-auto sm:flex-row"
-            >
-              <button
-                style={{
-                  background:
-                    "linear-gradient(135deg, #1233CC 0%, #0F3CCF 20%, #0596F1 80%, #0089EC 100%)",
-                }}
-                className="flex w-full items-center justify-center gap-2 rounded-full px-8 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90 sm:w-auto"
-              >
-                Explore the Platform
-                <ArrowRight size={16} />
-              </button>
+<motion.div
+  variants={fadeUp}
+  className="mt-6 flex w-full flex-col items-center justify-center gap-4 sm:w-auto sm:flex-row"
+>
+  <a
+    href="https://people.cephassuite.com/#/sign-up"
+    target="_blank"
+    rel="noopener noreferrer"
+    style={{
+      background:
+        "linear-gradient(135deg, #1233CC 0%, #0F3CCF 20%, #0596F1 80%, #0089EC 100%)",
+    }}
+    className="flex w-full items-center justify-center gap-2 rounded-full px-8 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90 sm:w-auto"
+  >
+    Explore the Platform
+    <ArrowRight size={16} />
+  </a>
 
-              <button className="flex w-full items-center justify-center gap-2 rounded-full border border-gray-200 px-8 py-3 text-sm font-semibold text-[#111111] transition-colors hover:bg-gray-50 sm:w-auto">
-                Meet the Team
-                <ArrowDown size={16} />
-              </button>
-            </motion.div>
+  {/* <button className="...">Meet the Team</button> */}
+</motion.div>
           </motion.div>
         </motion.section>
       </Wrapper>
@@ -617,10 +617,10 @@ const TrialSection = ({ onOpenDemo }) => {
             >
               Schedule a Live Demo
             </button>
-
+{/* 
             <button className="w-full sm:w-auto rounded-full border border-white/40 px-7 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10">
               Contact Our Team
-            </button>
+            </button> */}
           </motion.div>
         </motion.div>
       </Wrapper>

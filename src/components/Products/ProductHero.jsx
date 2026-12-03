@@ -16,9 +16,11 @@ import ProductNative from "./ProductNative";
 import FinalCTA from "./FinalCTA";
 import { motion } from "framer-motion";
 import BookDemoModal from "../BookDemoModal";
+import VideoModal from "../VideoModal";
 
 const ProductHero = () => {
   const [isDemoOpen, setIsDemoOpen] = useState(false);
+  const [isVideoOpen, setIsVideoOpen] = useState(false);
   const openDemo = () => setIsDemoOpen(true);
   const closeDemo = () => setIsDemoOpen(false);
 
@@ -64,7 +66,7 @@ const ProductHero = () => {
             {/* AI Badge */}
             <motion.div
               initial="hidden"
-              whileInView="visible" // ✅ matches the fadeUp key
+              whileInView="visible"
               viewport={{ once: false, amount: 0.3 }}
               custom={0}
               variants={fadeUp}
@@ -77,7 +79,7 @@ const ProductHero = () => {
             {/* Heading */}
             <motion.h1
               initial="hidden"
-              whileInView="visible" // ✅ matches the fadeUp key
+              whileInView="visible"
               viewport={{ once: false, amount: 0.3 }}
               custom={0}
               variants={fadeUp}
@@ -95,7 +97,7 @@ const ProductHero = () => {
             {/* Description */}
             <motion.p
               initial="hidden"
-              whileInView="visible" // ✅ matches the fadeUp key
+              whileInView="visible"
               viewport={{ once: false, amount: 0.3 }}
               custom={0}
               variants={fadeUp}
@@ -109,7 +111,7 @@ const ProductHero = () => {
             {/* CTA */}
             <motion.div
               initial="hidden"
-              whileInView="visible" // ✅ matches the fadeUp key
+              whileInView="visible"
               viewport={{ once: false, amount: 0.3 }}
               custom={0}
               variants={fadeUp}
@@ -122,18 +124,21 @@ const ProductHero = () => {
                 Book an Interactive Demo
               </Button>
 
-              <Button className="border-[#55bfff] py-2 px-5 rounded-2xl border text-center mt-6">
+              <Button
+                onClick={() => setIsVideoOpen(true)}
+                className="cursor-pointer border-[#55bfff] py-2 px-5 rounded-2xl border text-center mt-6"
+              >
                 <img
                   src={video}
                   alt="Play Button"
                   className="inline-block mr-2"
                 />
-                Watch Platform Overview (2 min)
+                Watch Platform Overview (1 min)
               </Button>
             </motion.div>
             <motion.div
               initial="hidden"
-              whileInView="visible" // ✅ matches the fadeUp key
+              whileInView="visible"
               viewport={{ once: false, amount: 0.3 }}
               custom={0}
               variants={fadeUp}
@@ -202,6 +207,12 @@ const ProductHero = () => {
       </Wrapper>
 
       <BookDemoModal isOpen={isDemoOpen} onClose={closeDemo} />
+
+      <VideoModal
+        isOpen={isVideoOpen}
+        onClose={() => setIsVideoOpen(false)}
+        src="/video/platform-overview.mp4"
+      />
     </div>
   );
 };

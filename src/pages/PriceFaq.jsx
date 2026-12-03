@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import Wrapper from "../components/Wrapper";
+import BookDemoModal from "../components/BookDemoModal";
 
 const faqs = [
   {
@@ -77,6 +78,7 @@ const PriceFaq = () => {
   const toggleFaq = (index) => {
     setOpenIndex(openIndex === index ? null : index);
   };
+  const [isDemoOpen, setIsDemoOpen] = useState(false);
 
   return (
     <div className="bg-white py-10 sm:py-16">
@@ -103,15 +105,27 @@ const PriceFaq = () => {
         <div className="mt-10 text-center">
           <p className="mb-4 text-[14px] text-gray-400">Still have questions?</p>
           <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <button className="w-full sm:w-auto rounded-full border border-[#193FD3] px-6 py-3 text-sm font-medium text-[#193FD3] hover:bg-[#f5f8ff]">
-              Talk to a Sales Specialist
-            </button>
-            <button className="w-full sm:w-auto rounded-full bg-[#193FD3] px-6 py-3 text-sm font-medium text-white hover:bg-[#1535b8]">
-              Book a Live Demo
-            </button>
+          <a
+  href="https://mail.google.com/mail/?view=cm&fs=1&to=contact@cephasict.com&su=Talk%20to%20a%20Sales%20Specialist"
+  target="gmail_compose"
+  rel="noopener noreferrer"
+  className="w-full sm:w-auto rounded-full border border-[#193FD3] px-6 py-3 text-center text-sm font-medium text-[#193FD3] hover:bg-[#f5f8ff]"
+>
+  Talk to a Sales Specialist
+</a>
+            
+           <button
+  onClick={() => setIsDemoOpen(true)}
+  className="w-full sm:w-auto rounded-full bg-[#193FD3] px-6 py-3 text-sm font-medium text-white hover:bg-[#1535b8]"
+>
+  Book a Live Demo
+</button>
+            
           </div>
-        </div>
+                </div>   {/* closes the CTA div */}
       </Wrapper>
+
+      <BookDemoModal isOpen={isDemoOpen} onClose={() => setIsDemoOpen(false)} />
     </div>
   );
 };
